@@ -4,19 +4,24 @@
 #include "utils.h"
 
 int main(void) {
-	int myArrSize = 4;
-	int *myArr = malloc(sizeof(int) * myArrSize); 
+	int size1 = 4;
+	int *arr1 = malloc(sizeof(int) * size1); 
 
-	for (int i = 0; i < myArrSize; i++) {
-		myArr[i] = i + 1;
+	for (int i = 0; i < size1; i++) {
+		arr1[i] = i + 1;
 	}
 
-	int *myArrPtr = myArr;
-	int **myArrPtrPtr = &myArrPtr;
-	push(5, &myArrPtr, &myArrSize);
-	push(6, &myArrPtr, &myArrSize);
-	pop(&myArrPtr, &myArrSize);
-	printArr(myArr, myArrSize);
+	int size2 = 5;
+	int *arr2 = malloc(sizeof(int) * size2);
+	
+	for (int i = 0; i < size2; i++) {
+		arr2[i] = i + 1 + size1;
+	}
+
+	printArr(arr1, size1);
+	printArr(arr2, size2);
+	concat(&arr1, &size1, &arr2, &size2);
+	printArr(arr1, size1);
 
 	return 0;
 }

@@ -20,7 +20,7 @@ int pop(int **array, int *size) {
 		return 1;
 	}
 		
-	(*size)--;
+		(*size)--;
 	int *temp = realloc(*array, sizeof(int) * (*size));
 	if (temp == NULL) {
 		perror("Realloc failed");
@@ -28,4 +28,20 @@ int pop(int **array, int *size) {
 	}
 	*array = temp;
 	return 0;
+}
+
+void concat(int **array1, int *size1, int **array2, int *size2) {
+	int sizeSum = (*size1) + (*size2);
+	int *temp = realloc(*array1, sizeof(int) * sizeSum);
+	if (temp == NULL) {
+		perror("Realloc failed");
+		return;
+	}
+	
+	for (int i = sizeSum - *size1 - 1; i < sizeSum; i++) {
+		temp[i] = (*array2)[i - *size1];
+	}
+
+	*array1 = temp;
+	*size1 = sizeSum;
 }
